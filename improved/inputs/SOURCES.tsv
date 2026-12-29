@@ -1,0 +1,4 @@
+file	public address	date	sha256
+GitHub Archive hourly files, 2023-03-27 to 2023-04-06 (192 files, about 16 GB; not downloaded)	https://data.gharchive.org/YYYY-MM-DD-H.json.gz	not fetched	not fetched
+users.csv, the authors' GraphQL scrape of users by location (not public)	https://GitHub.com/sodalabsio/GitHub_scrape (404 on 2026-12-28)	not available	not available
+2023-03-27-10.json.gz (one real hour, used only to test the reader; kept outside inputs, never published)	https://data.gharchive.org/2023-03-27-10.json.gz	2026-12-28	26543b8324292f7ebecfae8aad892c424a9156935d6f55dbeab537009d73ca05

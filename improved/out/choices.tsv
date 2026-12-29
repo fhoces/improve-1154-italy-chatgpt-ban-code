@@ -1,0 +1,17 @@
+switch	default	alternatives	place in the paper
+country_from	column (country of the location term searched)	map (location-to-country file, substring match)	Appendix B.1 (location set not printed; held in a repository that no longer exists)
+treated, control	IT; AT, FR, ES	none (stated)	page 7
+created_from, created_to	2009-01-01 to 2023-04-11	none (stated)	Appendix B.1
+less_experienced_from_year	2017 (created in 2017 or later)	none (stated)	Table 1 notes, Table C.1 notes
+pre_days, post_days	27-30 March, 3-6 April 2023	none (stated)	page 7, Appendix A
+day_clock	utc (GitHub Archive and BigQuery day tables are in UTC)	rome (UTC+2)	not stated
+outcome	tableB1 (commits + issues closed + pull requests closed + releases; 1 if above 0)	productive5 (footnote 20 types), productive7 (Table B.1 note types)	Table B.1 against page 7 ("Output limited to productive actions")
+login_case	lower (logins are case-insensitive)	exact	page 7 ("merged via the unique GitHub user login")
+inclusion	any15 (at least one of the 15 event types on the 8 days; all 8 days kept)	all, output	not stated; Table C.1 Total events minimum 1; N = users x 8
+inclusion_days	the 8 sample days (the days over which "at least one event" is counted)	the collection window 27 March to 9 April 2023 (page 7); not coded, the code reads only the hours of the 8 days	not stated; Table C.1 Total events minimum 1 (added by the second check)
+trim_top	none (winsorising cannot change a 0/1 outcome)	drop_p99 (drop users above the 99th percentile of total events)	page 9 (stated for package contributors); Table C.1 Total events maximum 140
+exclude_bots	false	true (logins ending in [bot])	page 9, note 21 (package contributors only)
+effects	eq1 (user and date effects, treated-group trend)	notes (user and day-of-week effects, a trend for each group)	equation (1), page 9, against the Table 1 notes
+trend_index	sequential (1 to 8)	calendar (days since 27 March)	not stated; event time of equation (2) runs over sample days
+small_sample	reghdfe (user effects nested in clusters not counted)	areg (every user effect counted)	not stated; clustering by user on page 10
+samples	one regression per group of users	none	page 10 ("four different samples")

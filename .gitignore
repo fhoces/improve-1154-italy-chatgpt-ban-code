@@ -1,0 +1,15 @@
+__pycache__/
+*.pdf
+*.zip
+*.json.gz
+improved/inputs/archive/
+improved/inputs/users.csv
+fake/
+scratch/
+out-fake/
+improved/fake/
+improved/scratch/
+improved/out-fake/
+realhour/
+search/
+.DS_Store

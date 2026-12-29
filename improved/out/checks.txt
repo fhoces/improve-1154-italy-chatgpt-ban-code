@@ -1,0 +1,39 @@
+PASSED	made-up 2%: same user-days	panel 5816, record 5816, both 5816
+PASSED	made-up 2%: N = users x 8	5816 = 8 x 727
+PASSED	made-up 2%: output indicator	0 of 5816 differ
+PASSED	made-up 2%: treated and experience	0 differ
+PASSED	made-up 2%: estimator eq1 against dummies	b 0.0029166667 vs 0.0029166667; se 0.0644800210 vs 0.0644800210
+PASSED	made-up 2%: estimator notes against dummies	b 0.0029166667 vs 0.0029166667; se 0.0644429812 vs 0.0644429812
+PASSED	made-up 2%: reghdfe factor	se ratio 0.9353695332 vs 0.9353695332
+PASSED	switch day_clock=rome runs	less experienced (1): b -0.0196, N 3032
+PASSED	switch outcome=productive5 runs	less experienced (1): b -0.0194, N 2992
+PASSED	switch outcome=productive7 runs	less experienced (1): b -0.0147, N 2992
+PASSED	switch inclusion=all runs	less experienced (1): b 0.0026, N 3312
+PASSED	switch inclusion=output runs	less experienced (1): b 0.0035, N 2160
+PASSED	switch trim_top=drop_p99 runs	less experienced (1): b -0.0078, N 2960
+PASSED	switch effects=notes runs	less experienced (1): b 0.0029, N 2992
+PASSED	switch trend_index=calendar runs	less experienced (1): b 0.0033, N 2992
+PASSED	switch small_sample=areg runs	less experienced (1): b 0.0029, N 2992
+PASSED	switch exclude_bots=True runs	less experienced (1): b 0.0029, N 2992
+PASSED	switch login_case=exact runs	less experienced (1): b 0.0029, N 2992
+PASSED	planted P1 issues of any action is caught	the checks fail on it
+PASSED	planted P2 pull requests of any action is caught	the checks fail on it
+PASSED	planted P3 pushes not commits is caught	the checks fail on it
+PASSED	planted P4 2017 among experienced is caught	the checks fail on it
+PASSED	planted P5 zero days dropped is caught	the checks fail on it
+PASSED	planted P6 user from repository owner is caught	the checks fail on it
+PASSED	planted P7 no user effects is caught	the checks fail on it
+PASSED	planted P8 weekend and Friday in is caught	the checks fail on it
+PASSED	full size: N less experienced = 149,680	149680
+PASSED	full size: N overall = 290,864	290864
+PASSED	full size: N experienced = 141,184	141184
+PASSED	full size: planted 0.02 inside the 95% interval (less experienced)	b 0.0274, se 0.0088, mean 0.2345
+PASSED	full size: no effect planted, 0 inside the 95% interval (experienced)	b -0.0038, se 0.0091
+PASSED	made-up full size: same user-days	panel 290864, record 290864, both 290864
+PASSED	made-up full size: N = users x 8	290864 = 8 x 36358
+PASSED	made-up full size: output indicator	0 of 290864 differ
+PASSED	made-up full size: treated and experience	0 differ
+PASSED	real hour: every PushEvent has payload.size	87079 of 87079
+PASSED	real hour: every PullRequestEvent has pull_request.merged	14685; actions {'closed': 6934, 'opened': 7551, 'reopened': 200}
+PASSED	real hour: reader against a plain count, output by actor	56286 actors, 0 differ; output total 248023 vs 248023; actors with output 34615
+38 of 38 checks passed

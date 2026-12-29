@@ -1,0 +1,20 @@
+{
+  "_note": "Each switch: the default and where the paper leaves the choice open. See out/choices.tsv and log/frozen.txt.",
+  "treated": ["IT"],
+  "control": ["AT", "FR", "ES"],
+  "created_from": "2009-01-01",
+  "created_to": "2023-04-11",
+  "less_experienced_from_year": 2017,
+  "pre_days": ["2023-03-27", "2023-03-28", "2023-03-29", "2023-03-30"],
+  "post_days": ["2023-04-03", "2023-04-04", "2023-04-05", "2023-04-06"],
+  "country_from": "column",
+  "day_clock": "utc",
+  "outcome": "tableB1",
+  "login_case": "lower",
+  "inclusion": "any15",
+  "trim_top": "none",
+  "exclude_bots": false,
+  "effects": "eq1",
+  "trend_index": "sequential",
+  "small_sample": "reghdfe"
+}

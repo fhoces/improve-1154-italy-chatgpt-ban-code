@@ -1,0 +1,13 @@
+sample	outcome	b	se	N	dep_mean	place
+Overall	(1) Output	0.0062	0.0076	290864	0.2314	Table 1, Panel A, PDF page 20
+Overall	(2) Output (Shen, 2023)	0.0102	0.0075	290864	0.2283	Table 1, Panel A
+Overall	(3) Output (Holub & Thies, 2023)	0.0090	0.0080	290864	0.2624	Table 1, Panel A
+Overall	(4) Issue closed	-0.0045	0.0022	290864	0.0142	Table 1, Panel A
+Less experienced	(1) Output	0.0193	0.0107	149680	0.2339	Table 1, Panel A (main number)
+Less experienced	(2) Output (Shen, 2023)	0.0216	0.0107	149680	0.2316	Table 1, Panel A
+Less experienced	(3) Output (Holub & Thies, 2023)	0.0203	0.0111	149680	0.2519	Table 1, Panel A
+Less experienced	(4) Issue closed	-0.0017	0.0023	149680	0.0089	Table 1, Panel A
+Experienced	(1) Output	-0.0079	0.0107	141184	0.2287	Table 1, Panel A
+Experienced	(2) Output (Shen, 2023)	-0.0020	0.0106	141184	0.2249	Table 1, Panel A
+Experienced	(3) Output (Holub & Thies, 2023)	-0.0030	0.0116	141184	0.2734	Table 1, Panel A
+Experienced	(4) Issue closed	-0.0077	0.0039	141184	0.0198	Table 1, Panel A

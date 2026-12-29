@@ -1,0 +1,107 @@
+FROZEN NOTE, study 1154 (Kreitmeir and Raschky, "The Heterogeneous Productivity Effects of Generative AI: Evidence from
+Italy's ChatGPT Ban", arXiv 2403.01964 version 2, 3 June 2024). Written before any code was written or run.
+Clock (date): Mon Dec 28 18:41:49 PST 2026
+
+WHAT THIS BUILD IS
+Route (a), a rebuild from raw public GitHub Archive data, is stopped before any download, for two reasons:
+ 1. Size. One hourly GitHub Archive file of 27 March 2023 is 94,857,046 bytes (10:00 UTC) and 75,109,040 bytes
+    (03:00 UTC) (HEAD requests to data.gharchive.org, 2026-12-28). The 8 sample days are 192 hourly files, about
+    16 GB, more than five times the 3 GB cap. BigQuery would avoid the download but needs a Google Cloud account
+    (a sign-in): not allowed.
+ 2. The users. GitHub Archive events carry no location. The paper takes each user's location and account creation
+    date from the GitHub GraphQL API (Appendix B.1), which answers only with an access token (a key: not allowed),
+    for "a defined set of locations" that the paper does not print: it sits in the repository the paper names,
+    which answers 404. Locations typed today would also differ from those of April 2023. So the user lists cannot
+    be rebuilt without the lost lists, and route (a) could not reach 5 or 7 even with the downloads.
+Route (b): code of ours, written from the paper, from GitHub Archive hourly files (their real format) and a user
+file (login, location, creation date, country) to Table 1, Panel A, column (1), less experienced users. Tested on
+made-up files, plus one real GitHub Archive hour to test the reader on the real format only (no number of the
+study comes from it). Target level 4, mark "our code, never run on the authors' data". Gate: every gap is an input
+of a stated step (the location set, the user list) or an unstated parameter of a stated step; the outcome, the
+sample days, the experience split and equation (1) are printed (precedents 1892, 3485). Made-up data never give a
+number of the study.
+
+MAIN NUMBER (target, for whoever later has the user list)
+Table 1, Panel A, row "Less experienced", column (1) "Output": Treated x Post = 0.0193 (standard error 0.0107),
+N = 149,680 user-days (18,710 users x 8 days), dependent variable mean 0.2339 (PDF page 20, printed page 19;
+mean also in Table C.1). Other cells of the same panel (same code, other samples or outcomes) are listed in
+test/targets.tsv with their place. Targets never go in code/.
+
+MATCH RULE (for real data)
+Within 4 percent in levels and the same direction (0.01853 to 0.02007, positive); AND, when the number has one or
+two digits or the band would also pass a wrong variant or "no effect", it must round to the printed digits (0.0193).
+Both conditions hold together. Its standard error is reported beside it (0.0107). N = 149,680 is the first gate,
+and the dependent variable mean 0.2339 the second.
+
+INPUTS EXPECTED
+1. GitHub Archive hourly files YYYY-MM-DD-H.json.gz (https://data.gharchive.org/, free, no sign-in) for the UTC
+   hours that cover 27 to 30 March and 3 to 6 April 2023 (with the local-clock switch: from 26 March 22:00 UTC).
+2. A user file (CSV): login, location, createdAt, country, as the authors' GraphQL scrape returned it for their
+   set of locations (Appendix B.1: users created 1 January 2009 to 11 April 2023). Not public: the repository
+   that held the scraper and its location set answers 404 (rule of the round: no web-archive copy).
+
+CHOICES THE PAPER LEAVES OPEN (switch name = default; reason; place)
+ 1. country_from = "column": the country is the one of the location term the scrape searched (Appendix B.1: users
+    scraped "for a defined set of locations"). Alternative "map": a location-string-to-country file, substring
+    match, lower case.
+ 2. Countries: treated IT; control AT, FR, ES (page 7). Stated.
+ 3. Creation window: createdAt from 2009-01-01 to 2023-04-11 inclusive (Appendix B.1). Stated.
+ 4. Experience: "Less experienced" = account created in 2017 or later; "Experienced" = before 2017 (Table 1 notes).
+    Stated. Year of createdAt in UTC.
+ 5. Sample days: 27, 28, 29, 30 March and 3, 4, 5, 6 April 2023 (page 7, Appendix A). Stated. Post = April days.
+ 6. day_clock = "utc": an event's day is its created_at date in UTC (GitHub Archive and its BigQuery day tables are
+    in UTC; the paper names no time zone). Alternative "rome": local time of Italy (CEST, UTC+2 on all sample days;
+    the four countries share it, Canary Islands aside).
+ 7. outcome = "tableB1": Output count = commits (sum of PushEvent payload.size) + IssuesEvent with action "closed"
+    + PullRequestEvent with action "closed" (merged or not) + ReleaseEvent (any action) (Table B.1, page 3 of the
+    appendix). Indicator = 1 if the count is above 0 on the user-day (page 8). A push with size 0 adds no commit.
+    Alternatives: "productive5" = any event of the 5 types of footnote 20 (PullRequestEvent,
+    PullRequestReviewEvent, PullRequestReviewCommentEvent, PushEvent, ReleaseEvent), and "productive7" = the 7
+    types of the Table B.1 note (those 5 plus CreateEvent and IssuesEvent); the text calls column (1) "Output
+    limited to productive actions" (page 7) while Table B.1 defines "Output" with four items. Default Table B.1,
+    because Table 1 labels column (1) "Output" and Table B.1 is the stated definition of that label.
+ 8. Actor: the user of an event is actor.login (GitHub Archive); merge with the user file on login, compared in
+    lower case (login_case = "lower"; GitHub logins are case-insensitive). Alternative "exact". Page 7: "merged
+    via the unique GitHub user login".
+ 9. inclusion = "any15": a user enters the panel if the user has at least one event of the 15 types of Table B.1
+    ("Events") on the 8 sample days (Table C.1: Total events minimum 1). Each user then has all 8 user-days, with 0
+    where nothing happened (36,358 x 8 = 290,864 = the overall N). Alternatives: "all" (every scraped user) and
+    "output" (at least one Output event).
+10. trim_top = "none": the winsorising at the 1st and 99th percentiles (page 9) is stated in the paragraph on package
+    contributors and cannot change a 0/1 outcome; Table C.1's Total events maximum of 140 is read as winsorised
+    counts. Alternative "drop_p99": drop users above the 99th percentile of total events on the sample days.
+11. exclude_bots = off for this sample (page 9, note 21: bots are excluded from the list of package contributors).
+    Alternative: drop logins ending in "[bot]".
+12. effects = "eq1": equation (1) as printed (page 9): user fixed effects, date fixed effects (which absorb the
+    day-of-week effects and the control group's trend), and a linear trend for the treated group (treated x t).
+    Alternative "notes": the Table 1 notes, user and day-of-week fixed effects and a linear time trend for each
+    group (t and treated x t), no date effects.
+13. trend_index = "sequential": t = 1 to 8 over the sample days, as the event time of equation (2) runs over sample
+    days (-4 to 3). Alternative "calendar": days since 27 March (0, 1, 2, 3, 7, 8, 9, 10).
+14. Samples: each row of Table 1 is a separate regression on that group's users (page 10, "four different samples").
+15. Standard errors: clustered by user (page 10), with Stata reghdfe's small-sample factor G/(G-1) x (N-1)/(N-K),
+    where K counts the regressors that are not absorbed and the fixed effects that are not nested in the clusters
+    (user effects are nested and not counted; date effects are counted). Alternative "areg": user effects counted
+    in K. The paper names no command for Table 1 (Stata is named for the Romano-Wolf step).
+16. Precision: double throughout (0/1 outcomes; nothing to store as float).
+
+TESTS THAT MUST FAIL (planted in a copy of code/, test/planted.py)
+ P1 wrong filter: IssuesEvent of any action counted as output (not only "closed").
+ P2 wrong filter: PullRequestEvent of any action counted (opened included).
+ P3 wrong aggregation: push events counted instead of commits (size-0 pushes then count).
+ P4 wrong split: less experienced = created after 2017 (2017 put among the experienced).
+ P5 wrong panel: user-days with no event dropped (an unbalanced panel).
+ P6 wrong merge key: events joined to users on actor.id against a user id field instead of login.
+ P7 wrong estimator: user fixed effects left out.
+ P8 wrong day: sample days taken as 27 March to 6 April including the weekend and Friday 31 March.
+Checks that must pass: the panel equals the generator's own record of each user-day output (drawn before the
+events were written); N = users x 8; our fixed-effects estimator equals ordinary least squares with explicit
+dummies and cluster-robust errors (statsmodels) on a small made-up panel to 1e-8; on a full-size made-up panel the
+planted effect is inside the 95 percent interval; the reader on one real hour (2023-03-27-10 UTC) agrees with a
+second, plain count of the same file.
+
+WHAT I HAD SEEN BEFORE WRITING THIS
+Table 1 (all cells), Table C.1, Table B.1, equation (1), pages 6 to 10, Appendix A and B.1. No code of the authors
+exists to see. No number computed by us.
+Mon Dec 28 18:42:01 PST 2026: added before any code was written. P6 is planted as: the user of an event taken from the owner part of repo.name instead of actor.login (the user file has no numeric id, so a join on ids cannot be planted). The real hour is downloaded to realhour/, outside inputs/, and is never published.
+Mon Dec 28 19:03:57 PST 2026: added by the second check (a new agent), not by the builder. A choice the note does not name: the days over which a user's "at least one event" is counted (the 8 sample days, as coded, or the collection window of 27 March to 9 April 2023 on page 7). Also: equation (1) and the Table 1 notes give the same coefficient in a balanced panel; only the standard errors differ.
