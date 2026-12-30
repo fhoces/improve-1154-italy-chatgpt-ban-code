@@ -5,8 +5,8 @@
 | Study | The Heterogeneous Productivity Effects of Generative AI: Evidence from Italy's ChatGPT Ban |
 | Authors | David Kreitmeir and Paul A. Raschky, 2024 |
 | Version used | arXiv version 2, 3 June 2024, https://arxiv.org/abs/2403.01964v2 |
-| Census score before | 3 of 7: method described in detail with no materials; the repository the paper names for its user-location scraper no longer exists, and the authors' panel is not published |
-| Census score after | 4 of 7: code for the whole chain from GitHub Archive event files and a user list to Table 1, written from the paper; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail with no materials; the repository the paper names for its user-location scraper no longer exists, and the authors' panel is not published |
+| Census score after | 3 of 6: code for the whole chain from GitHub Archive event files and a user list to Table 1, written from the paper; mark "our code, never run on the authors' data" |
 | Date | 28 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 5.02 dollars at API list prices: 2.46 for the searches, the code and its checks and 2.56 for the second check and this repository |
